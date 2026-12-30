@@ -25,7 +25,7 @@ const B = {"jig": "U1RMIEV4cG9ydGVkIGJ5IE9wZW4gQ0FTQ0FERSBUZWNobm9sb2d5IFtkZXYub
 const COL = {jig:0xb9c0c9, cell:0x2a2d3a, marks:0xdfe3e8, marks_bottom:0xdfe3e8, wire_upper:0xc9a227, wire_lower:0xd9772b};
 const NOTE = [
  '지그만. 왼쪽(A, 모서리가 잘린 쪽) = 홈 2줄, 오른쪽(B) = 선을 걸고 테이프로 붙이는 단, 가운데 = 셀 아래 창(21 × 21 mm), 네 모서리 구멍 = 핀셋 자리.',
- '1단계: 셀을 앞면이 위로 가게 놓고, 테 두 변에 페이스트를 짠 뒤 선(노랑)을 올림. 선의 긴 쪽은 B쪽 단의 얕은 홈에 걸고 Kapton으로 고정. 그대로 핫플레이트에서 경화.',
+ '1단계: 셀을 앞면이 위로 가게 놓고, 테 두 변에 페이스트를 짠 뒤 선(노랑)을 올림. 선의 긴 쪽은 B쪽 단의 얕은 홈에 걸고 Kapton으로 고정. 그대로 핫플레이트에서 경화. 셀은 앞 · 뒤 모두 같은 3-finger Ag(테 + finger 3줄)이고, 아래 면의 Ag는 창 안에 떠 있음.',
  '2단계: 셀을 좌우로 뒤집음(선 방향을 축으로 돌리지 않음). 먼저 붙인 선(주황)은 아래로 가서 A쪽 홈으로 빠져나가고, 새 선(노랑)은 1단계와 같은 방법으로 B쪽에 고정. 아래로 간 면의 Ag는 창 안에 떠 있어 지그에 닿지 않음(돌려서 아래에서 보면 보임).'];
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf4f5f7);
 const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 1, 2000); cam.up.set(0,0,1); { const k = Math.max(1, 1.25/(innerWidth/innerHeight)); cam.position.set(-70*k,-95*k,75*k); }
@@ -43,7 +43,7 @@ for (const k in B) {
   scene.add(M[k]);
 }
 function step(s){
-  M.cell.visible = s > 0; M.marks.visible = s > 0; M.wire_upper.visible = s > 0; M.wire_lower.visible = s === 2; M.marks_bottom.visible = s === 2;
+  M.cell.visible = s > 0; M.marks.visible = s > 0; M.wire_upper.visible = s > 0; M.wire_lower.visible = s === 2; M.marks_bottom.visible = s > 0;
   document.getElementById('note').textContent = NOTE[s];
   document.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.s === s));
 }
